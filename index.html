@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varnax Security v1.5</title>
+  <style>
+    body {font-family: Arial; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #111; color: white; padding: 20px; margin:0;}
+    .box {background: #222; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px;}
+    input {padding: 12px; width: 100%; border: none; border-radius: 8px; margin-bottom: 15px; font-size: 16px; box-sizing: border-box;}
+    button {padding: 12px; width: 100%; border: none; border-radius: 8px; background: #00ff88; color: black; font-weight: bold; font-size: 16px; cursor: pointer; margin-bottom: 10px;}
+    .btn-wa {background: #25D366; color: white;} .btn-tele {background: #0088cc; color: white;} .btn-cek {background: #ff4444; color: white;}
+    #hasil {margin-top: 15px; padding: 15px; border-radius: 8px; text-align: left; font-size: 14px; display:none;}
+    #ciri {margin-top: 15px; padding: 15px; border-radius: 8px; background: #2a2a2a; text-align: left; font-size: 14px;}
+    .aman {background: #004d00;} .bahaya {background: #4d0000;} hr {border: 1px solid #333; margin: 20px 0;}
+    h4 {margin: 5px 0 10px 0;} ul {padding-left: 20px; margin: 10px 0;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Varnax Security</h2>
+
+    <h4>1. Cek Nomor Penipu</h4>
+    <input type="tel" id="inputCekNomor" placeholder="Masukkan nomor yg mau dicek">
+    <button id="btnCekNomor" class="btn-cek">Cek Sekarang</button>
+    <div id="hasil"></div>
+
+    <hr>
+    <h4>2. Ciri-ciri Penipu Online</h4>
+    <div id="ciri">
+      <ul>
+        <li>Minta TF duluan dengan alasan "admin fee" / "pajak"</li>
+        <li>Harga terlalu murah dan gak masuk akal</li>
+        <li>Buru-buruin: "stok terbatas", "transfer sekarang"</li>
+        <li>Akun baru, followers dikit, tapi jualan mahal</li>
+        <li>Nolak Video Call / Ketemuan</li>
+        <li>Mengirim link pembayaran aneh/bukan resmi</li>
+        <li>Profil sering ganti nama dan foto</li>
+      </ul>
+      <p><b>Tips:</b> Selalu cek nomornya di atas dulu sebelum TF</p>
+    </div>
+
+    <hr>
+    <h4>3. Butuh Bantuan?</h4>
+    <button id="btnWA" class="btn-wa">💬 Chat Admin via WhatsApp</button>
+    <button id="btnTele" class="btn-tele">✈️ Chat Admin via Telegram @rixz_crasher</button>
+  </div>
+
+<script>
+  const nomorAdmin = "082162086944";
+  const usernameTele = "rixz_crasher";
+
+  // TAMBAHIN NOMOR PENIPU DI SINI
+  const daftarNomorPenipu = [
+    "08121234567",
+    "08589990011", 
+    "08770001122"
+  ];
+
+  // CEK NOMOR PENIPU
+  document.getElementById("btnCekNomor").onclick = function() {
+    const nomor = document.getElementById("inputCekNomor").value.replace(/\s/g, "");
+    const hasilDiv = document.getElementById("hasil");
+    hasilDiv.style.display = "block";
+
+    if(nomor === "") return alert("Isi nomor dulu");
+
+    if(daftarNomorPenipu.includes(nomor)) {
+      hasilDiv.className = "bahaya";
+      hasilDiv.innerHTML = `<b>🚨 BAHAYA! NOMOR INI TERINDIKASI PENIPU</b><br>Nomor: ${nomor}<br>Jangan transfer ke nomor ini. Segera blokir.`;
+    } else {
+      hasilDiv.className = "aman";
+      hasilDiv.innerHTML = `<b>✅ AMAN</b><br>Nomor: ${nomor}<br>Nomor ini belum ada di database penipu kami.`;
+    }
+  }
+
+  // CHAT ADMIN
+  document.getElementById("btnWA").onclick = () => window.open(`https://wa.me/62${nomorAdmin.substring(1)}?text=Halo%20Admin%20Varnax`, '_blank');
+  document.getElementById("btnTele").onclick = () => window.open(`https://t.me/${usernameTele}`, '_blank');
+</script>
+</body>
+</html>
